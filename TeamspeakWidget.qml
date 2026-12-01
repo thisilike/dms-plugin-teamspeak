@@ -5,6 +5,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -151,7 +152,7 @@ PluginComponent {
         Row {
             spacing: 4
 
-            DankIcon {
+            DIcon {
                 name: "headset_mic"
                 size: root.iconSize
                 color: root.primaryServer && root.primaryServer.status === 4
@@ -178,7 +179,7 @@ PluginComponent {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankIcon {
+            DIcon {
                 visible: root.showMuteIcons && root.primaryServer && root.primaryServer.status === 4
                 name: root.muteIconName(root.primaryServer)
                 size: root.iconSize - 2
@@ -195,7 +196,7 @@ PluginComponent {
                 anchors.verticalCenter: parent.verticalCenter
             }
 
-            DankIcon {
+            DIcon {
                 visible: root.showAwayStatus && root.primaryServer && root.primaryServer.away
                 name: "schedule"
                 size: root.iconSize - 4
@@ -233,7 +234,7 @@ PluginComponent {
         Column {
             spacing: 2
 
-            DankIcon {
+            DIcon {
                 name: "headset_mic"
                 size: root.iconSize
                 color: root.primaryServer && root.primaryServer.status === 4
@@ -243,7 +244,7 @@ PluginComponent {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
 
-            DankIcon {
+            DIcon {
                 visible: root.showMuteIcons && root.primaryServer && root.primaryServer.status === 4
                 name: root.muteIconName(root.primaryServer)
                 size: root.iconSize - 4
@@ -318,7 +319,7 @@ PluginComponent {
                                 spacing: Theme.spacingM
                                 width: parent.width
 
-                                DankIcon {
+                                DIcon {
                                     name: "dns"
                                     size: Theme.iconSize
                                     color: modelData.status === 4 ? Theme.primary : Theme.surfaceVariantText
@@ -437,7 +438,7 @@ PluginComponent {
                                             anchors.verticalCenter: parent.verticalCenter
                                             spacing: Theme.spacingS
 
-                                            DankIcon {
+                                            DIcon {
                                                 name: root.muteIconName(member)
                                                 size: Theme.iconSize - 6
                                                 color: root.muteIconColor(member)
@@ -452,7 +453,7 @@ PluginComponent {
                                                 anchors.verticalCenter: parent.verticalCenter
                                             }
 
-                                            DankIcon {
+                                            DIcon {
                                                 visible: member.away
                                                 name: "schedule"
                                                 size: Theme.iconSize - 6
@@ -475,7 +476,7 @@ PluginComponent {
                     topPadding: Theme.spacingM
                     bottomPadding: Theme.spacingM
 
-                    DankIcon {
+                    DIcon {
                         visible: !root.connected && root.errorMsg
                         name: "error"
                         size: Theme.iconSize + 4
